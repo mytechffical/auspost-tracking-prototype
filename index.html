@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AusPost Tracking Prototype — Test Build</title>
+<meta name="description" content="Prototype AusPost tracking tool. Enter an Australia Post article ID to check its status. Not affiliated with Australia Post.">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  header { background: #DC1928; color: #fff; padding: 1rem; border-radius: 8px; }
+  header h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+  header p { margin: 0; opacity: .95; }
+  form { display: flex; gap: .5rem; margin: 1.5rem 0; }
+  input { flex: 1; padding: .75rem; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; text-transform: uppercase; }
+  button { background: #DC1928; color: #fff; border: 0; padding: .75rem 1.25rem; font-size: 1rem; cursor: pointer; border-radius: 6px; }
+  #result { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; display: none; }
+  .small { color: #555; font-size: .9rem; }
+  .examples { font-size: .9rem; color: #555; }
+  code { background: #f4f4f4; padding: .1rem .3rem; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header><h1>AusPost Tracking</h1><p>Prototype test build — not affiliated with Australia Post.</p></header>
+<p>Enter your Australia Post tracking number (article ID) below for live status updates.</p>
+<form id="tool">
+  <input id="num" required placeholder="e.g. EE123456789AU" aria-label="AusPost tracking number" autocomplete="off">
+  <button type="submit">TRACK</button>
+</form>
+<div id="result"></div>
+<p class="examples">Formats accepted: international <code>EE123456789AU</code> (2 letters + 9 digits + AU), eParcel <code>34FDB501344901000965000</code>, StarTrack <code>36VJ65064757</code>.</p>
+<p class="small">Prototype note: the live server logic lives in <code>scraper.py</code> / <code>api/track.js</code> / <code>hostinger/track.php</code>.
+This page alone shows the “not in system” path for a dummy number and the
+fallback links. It never invents scan data. If AusPost blocks the live fetch,
+it says so and points you to the official tracker instead.</p>
+<script>
+document.getElementById('tool').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var n = document.getElementById('num').value.trim().toUpperCase();
+  var r = document.getElementById('result');
+  r.style.display = 'block';
+  r.innerHTML = '<h2>Tracking result for ' + n + '</h2>'
+    + '<p><strong>Not in AusPost\'s system yet</strong> (prototype demo path).</p>'
+    + '<p>It may be a brand-new label, still waiting for its first scan, or a different carrier\'s number.</p>'
+    + '<p>Try: <a href="https://auspost.com.au/mypost/track/details/' + encodeURIComponent(n) + '">Official AusPost tracker</a> · '
+    + '<a href="https://t.17track.net/en#nums=' + encodeURIComponent(n) + '">17TRACK</a> · '
+    + '<a href="https://www.parcelmonitor.com/track-australia-post/">Parcel Monitor</a></p>';
+});
+</script>
+</body>
+</html>
